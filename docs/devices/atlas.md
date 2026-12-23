@@ -26,7 +26,40 @@ Windows 11 is the primary host operating system. The following are owner-confirm
 - GiMATE manages laptop performance, cooling, and hardware settings.
 - A Dell D6000 dock with DisplayLink supports external displays.
 
-TODO: verify the Windows version/build, GiMATE and DisplayLink versions, and active dock/display configuration before troubleshooting host hardware. Linux tool checks do not establish that corresponding Windows tools are installed.
+TODO: verify the Windows version/build, GiMATE version, and permanent dock/display configuration. DisplayLink driver versions and the initial Ethernet comparison are recorded below from owner-provided Windows results dated 2026-12-23. Linux tool checks do not establish that corresponding Windows tools are installed.
+
+## Dell D6000 driver update and Ethernet comparison (2026-12-23)
+
+**Evidence:** Owner-provided Windows PowerShell output and internet speed-test screenshots dated 2026-12-23. The owner completed the installation and reboot; no independent live host inspection or administration was performed by the documentation editor.
+
+The Dell Universal Dock D6000 was identified in the Windows Plug and Play display class, alongside the NVIDIA and AMD graphics adapters. Both dock display devices reported OK before the update. The dock uses DisplayLink USB graphics, distinct from a direct DisplayPort connection. Installed DisplayLink components initially dated to April 2020. The owner installed [official Synaptics DisplayLink Windows software](https://www.synaptics.com/products/displaylink-graphics/downloads/windows), release 12.4, and reported completing the reboot. Initial driver queries returned no matching devices; following the dock/display connection check, the following versions were reported:
+
+| Component | Before | After |
+| --- | --- | --- |
+| DisplayLink USB graphics (two devices) | 9.3.3324.0 | 12.4.2469.0 |
+| DisplayLink Network Adapter NCM / Dell Giga Ethernet | 9.3.3309.0 | 12.4.2361.0 |
+| DisplayLink USB audio | 9.3.3309.0 | 9.3.3309.0 (unchanged) |
+
+Atlas's integrated Realtek PCIe Gigabit Ethernet controller and the dock's Dell Giga Ethernet each negotiated 1 Gbps when connected. The following owner-supplied WAN speed tests and ICMP pings were performed in the dock-versus-direct comparison:
+
+| Measurement | Dock Ethernet | Atlas built-in Ethernet |
+| --- | ---: | ---: |
+| Download (Mbps) | 538.33 | 566.00 |
+| Upload (Mbps) | 122.68 | 122.45 |
+| Speed test idle ping (ms) | 20 | 20 |
+| ICMP ping min / avg / max (ms) | 20 / 31 / 60 | 20 / 30 / 77 |
+| ICMP packets received / sent | 24 / 24 | 30 / 30 |
+| ICMP packet loss | 0% | 0% |
+
+The dock delivered approximately 95.1% of the direct connection's measured download throughput and nearly identical upload and average latency. These are single internet tests, not controlled LAN capacity measurements; the dock ping was stopped after 24 packets, and the speed-test server and Wi-Fi isolation were not independently confirmed. Latency spikes appeared in both ICMP samples, so a dock-specific cause is not established. DisplayLink device detection and wired connectivity are evidenced; comprehensive display, audio, and sleep/wake validation remains TODO.
+
+Useful read-only Windows PowerShell checks: `Get-PnpDevice -PresentOnly -Class Display`, `Get-CimInstance Win32_PnPSignedDriver` (filter on DisplayLink device names), `Get-NetAdapter -Physical` (inspect status, link speed and driver version), and `ping 1.1.1.1 -n 30` for a public-resolver reachability/latency sample. An internet test cannot isolate dock capacity; repeat under consistent conditions or run a local LAN throughput test if higher confidence is required.
+
+**Recommended configuration (not yet confirmed permanent):** Dell D6000 for Ethernet, secondary displays and peripherals; primary high-refresh gaming monitor connected directly to Atlas via USB-C to DisplayPort; dedicated laptop charger connected directly. This reduces cable changes while retaining a direct display path for gaming. See [D-012](../DECISIONS.md#d-012--prefer-the-d6000-for-atlas-desktop-connectivity).
+
+**Closed-lid workstation guidance (proposed, not applied or tested):** While connected to dedicated AC power, consider setting Windows Power Options' plugged-in lid action to Do nothing, retain Sleep on battery and the normal idle sleep policy, then verify external monitors, keyboard/mouse, Ethernet, wake and ventilation. Keep the lid open for sustained gaming if cooling is adversely affected; do not enclose the laptop while running.
+
+**Remaining checks:** Confirm normal display and audio operation, verify lid-close and sleep/wake behavior with the dock, check that external display refresh rates are correct, and monitor thermal behavior. Dock firmware version remains unknown; no firmware update was performed or recommended immediately. Consider firmware only if a relevant compatibility or stability problem remains. No new Nvidia/AMD graphics drivers or power/network settings were changed as part of this documentation session.
 
 ## Remote access from iPhone (owner-tested 2026-11-03)
 

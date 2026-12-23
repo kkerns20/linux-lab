@@ -153,6 +153,16 @@ Owner reports are labeled separately. When an execution date is unknown, use the
 - **References:** [Atlas remote access](devices/atlas.md#remote-access-from-iphone-owner-tested-2026-11-03), [tested runbook](operations/ssh-iphone-atlas-tailscale.md), [D-011](DECISIONS.md#d-011--private-occasional-iphone-administration-of-atlas), [status](PROJECT-STATUS.md). This entry records owner reports rather than independently executed terminal checks.
 - **Next action:** Revisit remaining security/persistence checks if remote access becomes frequent. Keep the home lab server's future direct remote-access design separate.
 
+## 2026-12-23 — Atlas D6000 DisplayLink update and Ethernet comparison
+
+- **Date and device:** Owner-performed and reported 2026-12-23; Atlas Windows 11 host, PowerShell, Dell Universal Dock D6000. Documentation-only work via GitHub; no independently executed host tests.
+- **Objective:** Update the dated dock graphics/network software, establish whether dock Ethernet is comparable to the built-in interface, and record a convenient desktop configuration.
+- **Work completed — owner-provided evidence:** Identified the D6000 in the display class; installed official DisplayLink software 12.4 and rebooted. Graphics driver advanced from 9.3.3324.0 to 12.4.2469.0 and Ethernet from 9.3.3309.0 to 12.4.2361.0; the audio component remained at 9.3.3309.0. No firmware update was performed. The owner authorized documenting the recommended connection arrangement.
+- **Validation performed:** Both Ethernet interfaces negotiated 1 Gbps when tested. Dock versus built-in single WAN test: 538.33 vs 566.00 Mbps download, 122.68 vs 122.45 Mbps upload, and 20 ms idle latency each. ICMP samples averaged 31 vs 30 ms with zero loss (24 vs 30 packets). No controlled LAN test, thermal check, independent Wi-Fi isolation confirmation or long-duration display/audio/sleep/wake test was performed.
+- **Problems and lessons:** Device-name filtering initially missed the dock, and the first post-reboot driver query returned no matches; a subsequent dock/display connection check restored driver detection. Similar WAN results support dock Ethernet as a practical default, not proof of identical capacity. Both paths exhibited latency spikes; the cause is unresolved. DisplayPort and DisplayLink are distinct technologies.
+- **References:** [Atlas device details](devices/atlas.md#dell-d6000-driver-update-and-ethernet-comparison-2026-12-23), [D-012](DECISIONS.md#d-012--prefer-the-d6000-for-atlas-desktop-connectivity), [current status](PROJECT-STATUS.md).
+- **Next action:** Confirm permanent workstation cabling, verify display refresh/audio and closed-lid/sleep/wake reliability, observe temperatures, and consider a controlled LAN throughput test only if performance discrepancies emerge. Retain the current firmware unless a relevant issue requires separate review and authorization.
+
 ## Reusable entry template
 
 Copy this template above this section for each meaningful session. Append in date order; if adding older history, insert by supported event date and state when it was reconstructed. Use TODO for unavailable evidence and preserve historical next actions as historical context.

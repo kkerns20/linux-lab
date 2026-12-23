@@ -1,6 +1,6 @@
 # Home Lab HQ — Project Olympus status
 
-**Last updated:** 2026-11-03 (owner-reported mobile SSH exercise documented). GitHub main previously reviewed 2026-11-01 at `b598fe8`; no new full-fleet inspection. **Last verified:** 2026-10-28 for repository synchronization and the current Athena Fedora session context. Hephaestus inventory, SSH exercise, and backup/recovery results dated 2026-10-28 are owner-provided evidence, not independent Codex inspections. Earlier device inspections retain their own dates; this is not a fleet health check.
+**Last updated:** 2026-12-23 (owner-provided Atlas dock driver and Ethernet test results documented). GitHub main reviewed for this documentation scope; no new full-fleet inspection. **Last verified:** 2026-10-28 for repository synchronization and the current Athena Fedora session context. Hephaestus inventory, SSH exercise, and backup/recovery results dated 2026-10-28 are owner-provided evidence, not independent Codex inspections. Earlier device inspections retain their own dates; this is not a fleet health check.
 
 Start here for new ChatGPT conversations and Codex sessions, then read [repository instructions](../AGENTS.md) and the relevant authoritative documents below. Home Lab HQ is the central planning and documentation workflow for Project Olympus. See the [decision log](DECISIONS.md) and [chronological work log](WORK-LOG.md) for context.
 
@@ -37,6 +37,8 @@ Hardware specifications remain in the [device inventory](devices/README.md) and 
 
 - **Owner-tested 2026-11-03 — iPhone-to-Atlas remote SSH:** Tailscale-restricted Windows OpenSSH with a dedicated ED25519 key successfully connected from iPhone cellular; Windows identity/hostname and Ubuntu WSL2 Bash identity were checked. Windows SSH/Tailscale services both reported Running / Automatic. The owner restored normal AC sleep (30 minutes; battery 5 minutes) rather than leave Atlas always awake. Details, limits, and recovery in the [remote-access runbook](operations/ssh-iphone-atlas-tailscale.md). This is not a successful reboot-persistence or full security audit.
 
+- **Owner-tested 2026-12-23 — Atlas dock maintenance:** DisplayLink software 12.4 installed; graphics and network drivers updated while the audio driver remained unchanged. Dell D6000 and built-in Ethernet both negotiated 1 Gbps; single WAN tests showed similar throughput and latency with zero ICMP packet loss. Dock-first Ethernet and direct gaming display cabling are recommended, not yet confirmed permanent. See [Atlas dock results](devices/atlas.md#dell-d6000-driver-update-and-ethernet-comparison-2026-12-23). Firmware and sleep/wake validation remain open.
+
 ## Active projects and upcoming work
 
 | Workstream | Status and next deliverable |
@@ -63,6 +65,8 @@ The [Project Olympus development roadmap](../projects/olympus-development-roadma
 - **Evidence gaps:** Hephaestus's installed-versus-Linux-visible memory difference and fresh-terminal prompt persistence remain unresolved. Athena firewall/reboot and GitHub authentication reports, Hermes activation/Insider status, and broader Hephaestus application health have not been independently verified. Atlas Windows build and Hermes administration tooling remain TODO. Historical Codex PATH warnings on Atlas/Athena are recorded; current recurrence was not checked.
 
 - **Atlas remote-access follow-up:** Test cellular reconnection after a Windows reboot while Atlas is awake; inspect effective Windows OpenSSH password-authentication and firewall rules, verify SSH host-key fingerprint, check lid-close behavior and read back the restored AC sleep timeout. No additional configuration change was authorized during this documentation update.
+
+- **Atlas desktop docking follow-up:** Verify external display refresh/normal operation, audio, closed-lid behavior, thermal behavior and reconnect/sleep/wake reliability; confirm permanent cabling. Firmware version is unknown, and no dock firmware update is currently planned unless compatibility/stability warrants it. See [Atlas dock results](devices/atlas.md#dell-d6000-driver-update-and-ethernet-comparison-2026-12-23).
 
 ## Prioritized next actions
 

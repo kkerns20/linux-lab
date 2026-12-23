@@ -1,6 +1,6 @@
 # Home Lab architectural decision log
 
-**Last updated:** 2026-11-03. This ongoing log records established choices and planned direction. Implementation evidence belongs in the linked device, project, or operations document.
+**Last updated:** 2026-12-23. This ongoing log records established choices and planned direction. Implementation evidence belongs in the linked device, project, or operations document.
 
 Dates below distinguish first documentation, owner report, and adoption. Original adoption dates are TODO unless supported. Tradeoffs describe implications for future review; they are not claims that the owner used those arguments when deciding. Missing historical rationale remains TODO. Preserve superseded entries and link replacement decisions.
 
@@ -102,6 +102,15 @@ Dates below distinguish first documentation, owner report, and adoption. Origina
 - **Rationale:** Enable occasional remote Linux administration from an iPhone over cellular without public SSH port forwarding, while preserving Atlas's primary workstation role and power-saving behavior.
 - **Tradeoffs:** Key-backed Tailscale access avoids a public router listener but depends on Atlas remaining awake and connected. Automatic SSH/Tailscale service startup was configured but not validated across reboot; effective password-authentication policy, other firewall allowances, lid behavior, and fingerprint trust still warrant review. Direct Tailscale access to Hephaestus remains a separate future option, not part of this implementation.
 - **Authority:** [Atlas](devices/atlas.md#remote-access-from-iphone-owner-tested-2026-11-03), [remote access runbook](operations/ssh-iphone-atlas-tailscale.md).
+
+## D-012 — Prefer the D6000 for Atlas desktop connectivity
+
+- **Status:** Recommended based on owner-provided tests; permanent adoption and closed-lid/sleep/wake behavior not yet verified.
+- **Date/source:** 2026-12-23 owner-provided Windows driver queries, link-speed output, ICMP ping and internet speed-test results.
+- **Decision:** Prefer the Dell D6000 for wired Ethernet, peripheral and secondary-display connectivity; connect the primary high-refresh gaming display directly to Atlas via USB-C to DisplayPort and the dedicated charger directly to Atlas. Defer firmware changes unless a relevant compatibility or stability issue warrants them.
+- **Rationale:** Both wired adapters negotiated 1 Gbps and produced similar single internet-test results. A consolidated dock connection is convenient while direct display cabling avoids the DisplayLink USB graphics path for gaming.
+- **Tradeoffs:** Shared USB bandwidth and dock reconnect behavior can matter under simultaneous load. Single WAN tests do not prove LAN throughput equivalence or long-term reliability. Lid-close, thermal, display, audio and sleep/wake checks remain TODO.
+- **Authority:** [Atlas dock maintenance and evidence](devices/atlas.md#dell-d6000-driver-update-and-ethernet-comparison-2026-12-23).
 
 ## Future decision template
 
